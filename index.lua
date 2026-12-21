@@ -9,10 +9,11 @@ end
 
 if not _G.ABLModule then
     loadstring(game:HttpGet("https://victory-path-server.vercel.app/api/v1/scripts/luau/Entry"))({ScriptPath = {"ABLModule"}, Cache=true, Debug=true})
-    if(not _G.ABLModule) then error("Failed To Load ABLModule") end
+    if(not _G.ABLModule or typeof(_G.ABLModule) ~= "table") then error("ABLModuleの読み込みに失敗しました") end
 end
+print("ABLModuleの読み込みに成功しました")
 
-local ABLModule = _G.ABLModule            
+local ABLModule = _G.ABLModule
 
 local selectedTargets = {}
 local hitboxSize = 25
