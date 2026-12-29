@@ -15,6 +15,29 @@ print("ABLModuleの読み込みに成功しました")
 
 local ABLModule = _G.ABLModule
 
+local function HTBR(TargetPlayers: {Player})
+    ABLModule.SetClass("GTFrisk")
+    local LocalStat = ABLModule.GetStat(Players.LocalPlayer, 1)
+    local Finish = Instance.new("BindableEvent")
+    local Connection
+    Connection = RunService.Heartbeat:Connect(function()
+        for _, Player in ipairs(TargetPlayers) do
+            if not Player or not Player.Character then continue end
+            Player.Character:PivotTo(Players.LocalPlayer.Character.GetModelCFrame() * CFrame.new(0, 0, 5))
+        end
+        if not ABLModule.GetCooldown("Determination", "SlashBig")
+            and not ABLModule.GetCooldown("Determination", "SlashSpam")
+            and not (LocalStat.Stunned.Value)
+        then
+            return Finish:Fire()
+        end
+        ABLModule.ShootSkill("Determination", "SlashBig")
+        ABLModule.ShootSkill("Determination", "SlashSpam")
+    end)
+    Finish.Event:Wait()
+    Connection:Disconnect()
+end
+
 local selectedTargets = {}
 local hitboxSize = 25
 
